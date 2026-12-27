@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Ivan Carlos Antoneli">
+<title>Montagem da vasca hortifruti</title>
+<meta name="claude:search" content="Manual de montagem 3D interativo da vasca hortifruti CV14-05, nas versões inicial e central. Mostra a montagem em 17 passos animados, com peças, ferragens, ficha de cada peça com tabela de furos e conferência do projeto. Feito para usar no celular durante a montagem.">
+<style>
+/* paleta do catálogo: creme, preto e laranja */
+@font-face{font-family:"Open Sans Variable";src:url(opensans.woff2) format("woff2");font-weight:300 800;font-stretch:75% 100%;font-display:swap}
+:root{color-scheme:light;--papel:#faf5ee;--areia:#efe7dc;--tinta:#171717;--fraca:#5c554d;--linha:#d9cebf;--lar:#ff7a00;--lar2:#b34d00}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 "Open Sans Variable","Open Sans",Arial,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--lar2);outline-offset:2px}
+h2{font-size:1.5rem;line-height:1.15;font-weight:750;font-stretch:88%;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h3{font-size:1.05rem;line-height:1.3;font-weight:700;margin:1.5rem 0 .5rem}
+p{margin:0 0 .5rem;max-width:62ch}
+ul{list-style:none;margin:0;padding:0}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1rem;margin:.9rem 0}dt{font-size:.85rem;color:var(--fraca)}dd{margin:0;font-weight:600}
+small{display:block;font-size:.85rem;color:var(--fraca);font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{height:100dvh;display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);grid-template-areas:"topo" "palco" "painel" "abas"}
+header{grid-area:topo;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.25rem 1rem;background:var(--papel)}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:0}header img{height:31px;width:auto;display:block;align-self:end}header .autor{grid-row:2;grid-column:1;align-self:start}header #tipos{grid-row:1/3;grid-column:2}.autor{margin:0;font-size:.84rem;line-height:1.3;font-weight:650;white-space:nowrap}#painel .autor{display:none}.cheia #painel .autor{display:block}
+#tipos{display:flex;background:var(--areia);border-radius:10px;padding:3px}
+#tipos button{min-height:40px;padding:0 .95rem;border-radius:8px;font-weight:650;font-size:.95rem}
+#tipos [aria-pressed=true]{background:var(--tinta);color:#fff}
+#palco{grid-area:palco;position:relative;background:var(--areia);overflow:hidden}
+#cena{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#carga{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;color:var(--fraca)}
+.lado{position:absolute;right:.6rem;top:.5rem;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.4rem;max-width:62%}
+.lado button,#extra button{background:var(--papel);border-radius:10px;padding:0 .85rem;font-weight:650;font-size:.92rem;box-shadow:0 1px 4px #0002}
+.lado [aria-pressed=true],#extra [aria-pressed=true]{background:var(--tinta);color:#fff}#extra button{background:var(--areia);box-shadow:none}
+#extra{display:flex;gap:.5rem;margin:.7rem 0}
+#num{position:absolute;left:.75rem;top:.5rem;line-height:1.15;pointer-events:none}#num b{display:block;font-size:1.55rem;font-weight:800;font-stretch:88%}#num span{font-size:.88rem;color:var(--fraca)}
+
+#lupa{position:absolute;left:.6rem;bottom:.6rem;width:clamp(118px,34%,210px);aspect-ratio:1;border:3px solid var(--tinta);border-radius:4px;pointer-events:none}
+#lupa span{position:absolute;left:-3px;bottom:100%;background:var(--tinta);color:#fff;font-size:.8rem;font-weight:650;padding:.1rem .5rem;white-space:nowrap;border-radius:4px 4px 0 0}
+#etiqueta{position:absolute;left:.75rem;top:4.1rem;max-width:min(58%,17rem);background:var(--tinta);color:#fff;border-radius:12px;padding:.6rem .85rem .25rem;line-height:1.3}
+#etiqueta b,#etiqueta span{display:block}#etiqueta span{font-size:.88rem;color:#d8d2ca}#etiqueta button{color:#ffa14d;font-weight:700;min-height:40px}
+</style>
+<div id="app">
+<header><img src="logo.png" alt="Control V Indústria de Móveis" width="644" height="259"><p class="autor">by Ivan Carlos Antoneli</p><div id="tipos" role="group" aria-label="Modelo da vasca"><button data-tipo="inicial" aria-pressed="true">Inicial</button><button data-tipo="central" aria-pressed="false">Central</button></div></header>
+<div id="palco"><canvas id="cena" aria-label="Vista 3D da montagem. Arraste para girar, use dois dedos para aproximar e toque em uma peça para identificar."></canvas><div id="carga">Preparando as peças…</div>
+<div id="etiqueta" hidden></div><div class="lado"><button id="rx" aria-pressed="false">Raio X</button><button id="tela" aria-pressed="false">Tela cheia</button><button id="centro" hidden>Centralizar</button></div>
+<div id="num"></div>
+<div id="lupa" hidden><span></span></div></div>
+<style>
+#painel{grid-area:painel;overflow-y:auto;overscroll-behavior:contain;height:min(35dvh,320px);padding:.7rem 1rem 1rem}
+#trilha{display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:none;position:relative;margin:0 -1rem .5rem;padding:2px 1rem}
+#trilha button{flex:none;min-height:40px;padding:0 .75rem;border-radius:9px;background:var(--areia);font-size:.92rem;font-weight:650}
+#trilha .ok{background:#ddd0be}#trilha [aria-current]{background:var(--tinta);color:#fff}
+#fase{font-size:.9rem;color:var(--fraca);margin:0 0 .15rem}
+#txt{margin:.45rem 0 0;padding-left:1.25rem}#txt li{margin-bottom:.35rem;max-width:60ch}#txt li::marker{font-weight:750}
+#uso{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+#uso li{background:var(--areia);border-radius:9px;font-size:.92rem;line-height:1.25}
+#uso .f{background:#ffdfc2;padding:.72rem .75rem}
+#uso button{padding:.35rem .75rem;text-align:left}#uso button span{display:block;font-size:.82rem;color:var(--fraca)}
+#folha{font-size:.88rem;color:var(--fraca);margin:0}
+.ctl{position:sticky;top:-.7rem;z-index:2;background:var(--papel);display:grid;grid-template-columns:48px minmax(0,1fr) auto auto;gap:.6rem;align-items:center;padding:.15rem 0 .45rem}
+.ctl svg{width:26px;height:26px;fill:currentColor;display:block;margin:auto}
+#play{height:48px;border-radius:50%;background:var(--tinta);color:#fff}
+#prox{background:var(--lar);border-radius:11px;padding:0 1.05rem;font-weight:750;height:48px}
+#ant{padding:0 .4rem;font-weight:650}#ant:disabled{opacity:.35;cursor:default}
+#tempo{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;--v:0%}
+#tempo::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--tinta) var(--v),var(--linha) var(--v))}
+#tempo::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--tinta) var(--v),var(--linha) var(--v))}
+#tempo::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--tinta)}
+#tempo::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--tinta)}
+</style>
+<main id="painel">
+<section id="montar"><div class="ctl"><button id="play" aria-label="Pausar"></button><input id="tempo" type="range" min="0" max="1000" value="0" aria-label="Avançar ou voltar a animação do passo"><button id="ant">Voltar</button><button id="prox">Próximo</button></div>
+<div id="trilha"></div><p id="fase"></p><h2 id="tit"></h2><p class="autor">by Ivan Carlos Antoneli</p><div id="extra" hidden><button id="encher" aria-pressed="false">Abastecer</button><button id="med" aria-pressed="true">Medidas</button></div><ol id="txt"></ol><ul id="uso"></ul><p id="folha"></p></section>
+<style>
+#lista button{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:.9rem;align-items:center;width:100%;text-align:left;padding:.6rem 0;border-bottom:1px solid var(--linha)}
+#lista em{font-style:normal;font-weight:750;font-size:1.1rem}#lista b{line-height:1.25;display:block}
+.mini{width:64px;height:48px}.pc{fill:#e4d8c8;stroke:var(--tinta);stroke-linejoin:round}
+#ficha svg:not(.mini){width:100%;max-height:62vh;display:block}.ct{fill:var(--fraca);stroke:none}.ct path{stroke:var(--fraca);fill:none}
+.fu{cursor:pointer}.fu.on circle:first-child{stroke:var(--lar);stroke-width:14;paint-order:stroke}
+.volta{font-weight:650;color:var(--lar2);text-decoration:underline;text-underline-offset:3px}
+.cod{color:var(--fraca);margin:.1rem 0 0}.nota{font-size:.9rem;color:var(--fraca);margin-top:1rem}
+.leg{display:grid;gap:.2rem;margin:.6rem 0;font-size:.92rem}.leg i{display:inline-block;width:.75rem;height:.75rem;border-radius:50%;margin-right:.5rem}
+summary{min-height:44px;display:flex;align-items:center;font-weight:650;cursor:pointer;color:var(--lar2)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}th,td{text-align:right;padding:.45rem .3rem;border-bottom:1px solid var(--linha);vertical-align:top}th:first-child{text-align:left;font-weight:600}thead th{color:var(--fraca);font-size:.85rem;font-weight:600}
+tr.on{background:#ffdfc2}.dif{color:#a3230f;font-weight:750}
+#avisos li{padding:.7rem 0;border-bottom:1px solid var(--linha)}#avisos p{margin:.15rem 0 0}
+</style>
+<section id="pecas" hidden><ul id="lista"></ul><article id="ficha" hidden></article></section>
+<section id="conferir" hidden><h2>Conferência do projeto</h2><dl id="esp"></dl><h3>Ferragens por vasca</h3><table><thead><tr><th>Item</th><th>Montagem</th><th>Folha 35</th></tr></thead><tbody id="ferr"></tbody></table><h3>O que confirmar antes de produzir</h3><ul id="avisos"></ul><p class="nota">Projeto CV14-05, revisão 00, da Control V. O próprio projeto pede autorização para reproduzir ou divulgar.</p></section>
+</main>
+<style>
+#abas{grid-area:abas;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linha);background:var(--papel);padding-bottom:env(safe-area-inset-bottom)}
+#abas button{min-height:50px;font-weight:650;color:var(--fraca)}
+#abas [aria-selected=true]{color:var(--tinta);box-shadow:inset 0 3px var(--lar)}
+#app.cheia{grid-template:minmax(0,1fr) auto/minmax(0,1fr);grid-template-areas:"palco" "painel"}.cheia header,.cheia #abas,.cheia #trilha,.cheia #fase,.cheia #txt,.cheia #uso,.cheia #folha,.cheia #extra{display:none!important}.cheia #painel{height:auto;padding:.4rem 1rem calc(.7rem + env(safe-area-inset-bottom))}.cheia .ctl{position:static;padding:0 0 .3rem}.cheia h2{font-size:1.15rem}
+@media (min-width:860px){#app:not(.cheia){grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) 390px;grid-template-areas:"palco topo" "palco abas" "palco painel"}#app:not(.cheia) #painel{height:auto;padding:1rem 1.5rem 2rem}#trilha{flex-wrap:wrap;margin:0 0 .8rem;padding:2px 0}:not(.cheia)>#painel .ctl{top:-1rem;padding-top:.6rem}#abas{border:0;border-bottom:1px solid var(--linha);padding:0 1rem}#abas [aria-selected=true]{box-shadow:inset 0 -3px var(--lar)}header{padding:1rem 1.5rem}header img{height:44px}h2{font-size:1.75rem}}
+@media (max-height:520px) and (orientation:landscape) and (max-width:859px){#app:not(.cheia){grid-template:auto minmax(0,1fr) auto/1fr 1fr;grid-template-areas:"palco topo" "palco painel" "palco abas"}#app:not(.cheia) #painel{height:auto}}
+@media (max-width:380px){#ant{display:none}.ctl{grid-template-columns:48px minmax(0,1fr) auto}}
+</style>
+<nav id="abas" role="tablist"><button role="tab" data-aba="montar" aria-selected="true">Montagem</button><button role="tab" data-aba="pecas" aria-selected="false">Peças</button><button role="tab" data-aba="conferir" aria-selected="false">Conferência</button></nav>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="montagem.js"></script>
+</body>
+</html>
