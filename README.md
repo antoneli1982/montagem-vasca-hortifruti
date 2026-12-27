@@ -18,7 +18,7 @@ Depois abra http://localhost:8000 no navegador. O Three.js 0.170.0 vem do jsDeli
 - `montagem.js`: cena, passos, câmera e interface
 - `modelos.js`: geometria das peças, em milímetros
 - `furos.json`: tabelas de furação do projeto
-- `logo.png` e `opensans.woff2`: marca e fonte
+- `logo.png` e `montserrat.woff2`: marca e fonte
 
 ## Uso do projeto
 
