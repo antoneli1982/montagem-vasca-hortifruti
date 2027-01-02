@@ -11,7 +11,7 @@
 <meta property="og:title" content="Montagem da vasca hortifruti">
 <meta property="og:description" content="Montagem 3D passo a passo, by Ivan Carlos Antoneli">
 <meta property="og:url" content="https://antoneli1982.github.io/montagem-vasca-hortifruti/">
-<meta property="og:image" content="https://antoneli1982.github.io/montagem-vasca-hortifruti/previa.jpg?v=2">
+<meta property="og:image" content="https://antoneli1982.github.io/montagem-vasca-hortifruti/previa.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -42,7 +42,7 @@ small{display:block;font-size:.85rem;color:var(--fraca);font-weight:400}
 <style>
 #app{height:100dvh;display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);grid-template-areas:"topo" "palco" "painel" "abas"}
 header{grid-area:topo;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.25rem 1rem;background:var(--papel)}
-header{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:0}header img{height:31px;width:auto;display:block;align-self:end}header .autor{grid-row:1/3;grid-column:1;align-self:center}header #tipos{grid-row:1/3;grid-column:2}.autor{margin:0;font-size:.84rem;line-height:1.3;font-weight:650;white-space:nowrap}#painel .autor{display:none}.cheia #painel .autor{display:block}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:0}header img{height:31px;width:auto;display:block;align-self:end}header .autor{grid-row:2;grid-column:1;align-self:start}header #tipos{grid-row:1/3;grid-column:2}.autor{margin:0;font-size:.84rem;line-height:1.3;font-weight:650;white-space:nowrap}#painel .autor{display:none}.cheia #painel .autor{display:block}
 #tipos{display:flex;background:var(--areia);border-radius:10px;padding:3px}
 #tipos button{min-height:40px;padding:0 .95rem;border-radius:8px;font-weight:650;font-size:.95rem}
 #tipos [aria-pressed=true]{background:var(--tinta);color:#fff}
@@ -61,7 +61,7 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:0}header im
 #etiqueta b,#etiqueta span{display:block}#etiqueta span{font-size:.88rem;color:#d8d2ca}#etiqueta button{color:#ffa14d;font-weight:700;min-height:40px}
 </style>
 <div id="app">
-<header><p class="autor">by Ivan Carlos Antoneli</p><div id="tipos" role="group" aria-label="Modelo da vasca"><button data-tipo="inicial" aria-pressed="true">Inicial</button><button data-tipo="central" aria-pressed="false">Central</button></div></header>
+<header><img src="logo.png" alt="Control V Indústria de Móveis" width="644" height="259"><p class="autor">by Ivan Carlos Antoneli</p><div id="tipos" role="group" aria-label="Modelo da vasca"><button data-tipo="inicial" aria-pressed="true">Inicial</button><button data-tipo="central" aria-pressed="false">Central</button></div></header>
 <div id="palco"><canvas id="cena" aria-label="Vista 3D da montagem. Arraste para girar, use dois dedos para aproximar e toque em uma peça para identificar."></canvas><div id="carga">Preparando as peças…</div>
 <div id="etiqueta" hidden></div><div class="lado"><button id="rx" aria-pressed="false">Raio X</button><button id="tela" aria-pressed="false">Tela cheia</button><button id="centro" hidden>Centralizar</button></div>
 <div id="num"></div>
